@@ -1,0 +1,51 @@
+node_modules/
+dist/
+*.js.map
+*.tsbuildinfo
+.env
+.env.*
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Upstream repo mirror for development — contents land under tools/vendor/
+# via the vendoring process. Do not publish the raw clones.
+/better-options/
+
+# tools/vendor/ was removed in v5.0.1. Keep the path ignored so a stray
+# `git clone` into tools/vendor/<x> doesn't sneak back into the repo —
+# every piece of functionality we need from those projects now lives
+# natively under src/ or plugins-side/.
+/tools/vendor/
+
+# Server runtime scratch
+/.export/
+/.agent-mesh/
+/.audit/
+/.ghidra-projects/
+/.fakepdb-scripts/
+/.docker-data/
+/.index-cache/
+/.cache/
+
+# The whole content library lives in db/skills.db (SQLite + FTS5).
+# These directories are the pre-DB source of truth; the writer in
+# scripts/build-db.mjs reads them when regenerating the DB. They are
+# NOT shipped in the repo — see RELEASE.md for how to fetch them if
+# you want to rebuild the DB locally.
+/skills/
+/plugins/
+/agents/
+/subagents/
+/prompts/
+
+# SQLite side-car files (WAL + SHM). The main .db is tracked.
+db/*.db-wal
+db/*.db-shm
+# The fat DB (with source blobs embedded) and its release-asset
+# chunks + checksum are hosted on GitHub Releases, not git. See
+# RELEASE.md for the fetch recipe.
+db/skills-full.db
+db/skills-full.db.part-*
+db/skills-full.db.sha256

@@ -1,0 +1,13 @@
+{
+  "context_servers": {
+    "rea-ac": {
+      "command": {
+        "path": "node",
+        "args": ["/path/to/REA-AC/dist/index.js"],
+        "env": {
+          "MCP_FS_ALLOW": "~/reverse-projects"
+        }
+      }
+    }
+  }
+}
