@@ -2,6 +2,54 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Fork notice (REA-AC)
+
+REA-AC is a fork of [`mcp-reverse`](https://github.com/1llu50ry/mcp-reverse)
+maintained at [`2k-cpu/REA-AC`](https://github.com/2k-cpu/REA-AC). Entries
+below 5.0.1 describe upstream history and keep their original names
+(`mcp-reverse`, `bin/mcp-reverse`) on purpose: they record what the project was
+called at the time, not what it is called now.
+
+### Changed (fork)
+- **Package and CLI identity**: `mcp-reverse` -> `rea-ac` repo-wide. npm name
+  `rea-ac`, `bin/rea-ac` key, entry point `bin/rea-ac.mjs`, Docker service and
+  image `rea-ac`, `docker compose exec rea-ac rea-ac ...`.
+- **Repository owner**: `1llu50ry` -> `2k-cpu` in `package.json`,
+  `repository`/`homepage`/`bugs`, and docs.
+- **Measured counts replace stale prose**: 57 RE/debug backends, 208 MCP tools
+  (126 in-process), 4,256 skills (271 hand-written + 3,985 archived), 86
+  agents, 163 subagents, 120 plugins, 152 prompts. Counts are read from
+  `db/skills.db` and the `server.tool(` call sites, not estimated.
+
+### Added (fork)
+- **`src/toolchain.ts`**: 36 pinned toolchain entries forming the reproducible
+  build contract, exposed as `toolchain_list`, `toolchain_get` and
+  `toolchain_plan`, mirrored as `TOOLCHAIN.md`.
+  Pinned: MSVC 14.51.36231, Windows SDK / WDK 10.0.26100.0, cmake 3.30.4,
+  nmake, Ghidra 12.2 Public, IDA Pro 9.1 + Hex-Rays 9.1, Binary Ninja
+  4.2.6060, RetDec 5.0, Frida 16.5.9, Unicorn 2.1.1, capstone 5.0.5, keystone
+  0.9.2, capa 7.3.0, pefile 2024.8.26, yara 4.5.2, ProcMon 3.95, Process Hacker
+  2.39, WinDbg 10.0.26100.1742, LiveKD 5.63, xperf/WPR 10.0.26100, mitmproxy
+  11.0.0, Wireshark 4.4.2, Python 3.11.9, requests 2.32.3, dnspython 2.7.0,
+  cryptography 43.0.3, wget2 2.1.0, curl 8.11.0, nmap 7.95, gobuster 3.6.0,
+  openssl 3.4.0.
+- **`tools/novmp` git submodule** at `can1357/NoVmp`, so the pin is a real
+  gitlink and not a loose copy. Its own submodules resolve to
+  `vtil-project/VTIL-Core@25861ca` and `can1357/linux-pe@30aae56`.
+- **Version pins on the `BACKENDS` registry**: 15 pinned strings across 11
+  backends, so `install[]`, `requires` and `notes` name the same versions the
+  toolchain manifest does.
+
+### NoVmp pin deviation
+The requested NoVmp commit `b18c9ce` could not be verified. It is absent from
+all 44 reachable `can1357/NoVmp` commits, from every NoVmp PR head, from
+`vtil-project/VTIL-Core` and from `can1357/VTIL` (1,485 commits including PR
+heads), and `vtil-project/VTIL-Compiler` returns repository-not-found. Rather
+than pin a SHA that no clone can check out, the manifest pins **`6c23c9a`**,
+the `can1357/NoVmp` default-branch HEAD, unchanged since 2021, and names the
+VTIL dependency by its real name, `VTIL-Core`, because that is the submodule
+NoVmp actually carries.
+
 ## [5.0.1] — 2026-10-29
 
 Follow-up fixes + repo rename. The fat DB (`skills-full.db`) release

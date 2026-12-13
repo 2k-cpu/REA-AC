@@ -4,7 +4,7 @@
   "bin": {
     "rea-ac": "bin/rea-ac.mjs"
   },
-  "description": "MCP server for game hacking & reverse engineering — 4,200+ skills, 78 agents, 163 subagents, 117 plugins, 150 prompts, full-text grep, offset cross-ref, similarity search, offset export, function finder, native TS binary parsers (PE/ELF/Mach-O/DEX/WASM) and launchable RE/debug MCP integrations for 43 backends (Ghidra, IDA, Binary Ninja, radare2, x64dbg, WinDbg, Cheat Engine, Frida, Hopper, REA, Vibe-RE, JADX, angr, Capstone, PCILeech, Memflow, Scylla, dnSpy, ReClass, Volatility, Wireshark, mitmproxy, Ghidrathon, BinDiff, Diaphora, Qiling, unidbg, Reko, QEMU-trace, LLDB, GDB, Burp, YARA, ClrMD, Dolphin-DME, Cemu-IPC, and more)",
+  "description": "REA-AC: MCP server for game hacking & reverse engineering — 4,256 skills, 86 agents, 163 subagents, 120 plugins, 152 prompts, full-text grep, offset cross-ref, similarity search, offset export, function finder, 208 tools including native TS binary parsers (PE/ELF/Mach-O/DEX/WASM), and launchable integrations for 57 RE/debug MCP backends (Ghidra, IDA, Binary Ninja, radare2, x64dbg, WinDbg, Cheat Engine, Frida, Hopper, REA, Vibe-RE, JADX, angr, Capstone, PCILeech, Memflow, Scylla, dnSpy, ReClass, Volatility, Wireshark, mitmproxy, Ghidrathon, BinDiff, Diaphora, Qiling, unidbg, Reko, QEMU-trace, LLDB, GDB, Burp, YARA, ClrMD, Dolphin-DME, Cemu-IPC, and more)",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {

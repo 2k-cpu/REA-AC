@@ -136,7 +136,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "GhidraMCP (LaurieWired)",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "Ghidra 11+ with the GhidraMCP extension installed (loads a Jetty HTTP server inside the Ghidra JVM on port 8080 by default).",
+    requires: "Ghidra 12.2 Public with the GhidraMCP extension installed (loads a Jetty HTTP server inside the Ghidra JVM on port 8080 by default).",
     install: [
       "git clone https://github.com/LaurieWired/GhidraMCP",
       "copy GhidraMCP.zip to <ghidra>/Extensions/Ghidra, then File > Install Extensions in the Ghidra GUI",
@@ -186,7 +186,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Hex-Rays Official IDA MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "IDA Pro 9+.",
+    requires: "IDA Pro 9.1 with Hex-Rays Decompiler 9.1.",
     install: [
       "download from https://github.com/HexRaysSA/ida-mcp",
       "place inside IDA's plugins directory per the Hex-Rays blog post",
@@ -209,7 +209,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Binary Ninja MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "Binary Ninja (commercial or free). Python 3.10+.",
+    requires: "Binary Ninja 4.2.6060 (commercial or free). Python 3.10+.",
     install: [
       "pip install binaryninja-mcp",
       "load the Binja plugin via Plugin Manager (search 'MCP')",
@@ -280,7 +280,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "WinDbg MCP (via dbgeng.dll bridge)",
     kind: "dynamic",
     os: ["windows"],
-    requires: "WinDbg (Windows SDK) or WinDbg Preview, Python 3.11+, pywin32.",
+    requires: "WinDbg 10.0.26100.1742 (from Windows SDK 10.0.26100.0) or WinDbg Preview, Python 3.11.9+, pywin32.",
     install: [
       "pip install windbg-mcp (community package) or install Microsoft's dbgeng Python bridge",
       "configure symbol server: _NT_SYMBOL_PATH=srv*c:/symbols*https://msdl.microsoft.com/download/symbols",
@@ -328,9 +328,9 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Frida MCP (frida-mcp-bridge)",
     kind: "dynamic",
     os: ["windows", "linux", "macos"],
-    requires: "frida-tools >= 12 on PATH, Python 3.10+.",
+    requires: "Frida 16.5.9 on PATH (frida-tools provides frida-trace), Python 3.10+.",
     install: [
-      "pip install frida-tools",
+      "pip install frida==16.5.9 frida-tools",
       "pip install frida-mcp",
     ],
     launch: {
@@ -442,9 +442,9 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Capstone MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "Python 3.10+, capstone >= 5.",
+    requires: "Python 3.10+, capstone 5.0.5.",
     install: [
-      "pip install capstone capstone-mcp",
+      "pip install capstone==5.0.5 capstone-mcp",
     ],
     launch: {
       cmd: "capstone-mcp",
@@ -604,7 +604,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Wireshark / tshark MCP",
     kind: "dynamic",
     os: ["windows", "linux", "macos"],
-    requires: "Wireshark/tshark >= 4.0, Python 3.10+.",
+    requires: "Wireshark/tshark 4.4.2, Python 3.10+.",
     install: [
       "install wireshark from https://www.wireshark.org/",
       "pip install tshark-mcp",
@@ -627,9 +627,9 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "mitmproxy MCP",
     kind: "dynamic",
     os: ["windows", "linux", "macos"],
-    requires: "mitmproxy >= 10, Python 3.11+.",
+    requires: "mitmproxy 11.0.0, Python 3.11.9+.",
     install: [
-      "pip install mitmproxy mitmproxy-mcp",
+      "pip install mitmproxy==11.0.0 mitmproxy-mcp",
     ],
     launch: {
       cmd: "mitmproxy-mcp",
@@ -673,9 +673,9 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "Unicorn Engine MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "Python 3.10+, unicorn >= 2.",
+    requires: "Python 3.10+, unicorn 2.1.1.",
     install: [
-      "pip install unicorn unicorn-mcp",
+      "pip install unicorn==2.1.1 unicorn-mcp",
     ],
     launch: {
       cmd: "unicorn-mcp",
@@ -878,8 +878,8 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "YARA MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "Python 3.10+, yara-python >= 4.5.",
-    install: ["pip install yara-python yara-mcp"],
+    requires: "Python 3.10+, yara-python 4.5.2 (libyara 4.5.2).",
+    install: ["pip install yara-python==4.5.2 yara-mcp"],
     launch: { cmd: "yara-mcp", args: [] },
     mcpConfig: { "yara-mcp": { command: "yara-mcp", args: [] } },
     tags: ["yara", "signature", "static", "detection", "classification"],
@@ -1100,7 +1100,7 @@ const BACKENDS: Record<ReBackendId, ReBackend> = {
     name: "RetDec MCP",
     kind: "static",
     os: ["windows", "linux", "macos"],
-    requires: "RetDec >= 5 on PATH.",
+    requires: "RetDec 5.0 on PATH.",
     install: ["pip install retdec-mcp"],
     launch: { cmd: "retdec-mcp", args: [] },
     mcpConfig: { "retdec-mcp": { command: "retdec-mcp", args: [] } },

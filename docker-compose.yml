@@ -7,7 +7,7 @@
 #   docker compose exec rea-ac node bin/rea-ac.mjs stats
 
 services:
-  REA-AC:
+  rea-ac:
     image: ghcr.io/2k-cpu/rea-ac:latest
     # To build locally instead of pulling:
     #build:

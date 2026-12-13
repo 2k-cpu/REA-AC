@@ -1,0 +1,3 @@
+[submodule "tools/novmp"]
+	path = tools/novmp
+	url = https://github.com/can1357/NoVmp

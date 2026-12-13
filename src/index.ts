@@ -19,6 +19,7 @@ import { registerContainerParsers } from "./native-containers.js";
 import { registerMetaTools } from "./meta-tools.js";
 import { registerCompositeTools } from "./composite-tools.js";
 import { registerBm25Search } from "./bm25-search.js";
+import { registerToolchainTools } from "./toolchain.js";
 import { registerAuditAndRate } from "./audit-rate.js";
 import { registerDynamicResources } from "./dynamic-resources.js";
 import { registerNativeDisasm } from "./native-disasm.js";
@@ -1829,6 +1830,11 @@ for (const { singular, plural, dir } of componentTools) {
 // ReClass, Volatility, Wireshark, mitmproxy, dotPeek, Unicorn,
 // pyghidra-mcp --gui, ret-sync. See src/retools.ts.
 registerReTools(server, ROOT);
+
+// Locked toolchain manifest -- pinned compiler, SDK, RE and
+// network tool versions that the rest of the bench assumes.
+// Read-only contract, no probing. See src/toolchain.ts.
+registerToolchainTools(server);
 
 // Native TypeScript RE tools -- PE parse, AoB scan, entropy,
 // strings, hash-ID, signature maker, file summary. Always
