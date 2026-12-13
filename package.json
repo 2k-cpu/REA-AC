@@ -1,0 +1,66 @@
+{
+  "name": "rea-ac",
+  "version": "5.0.1",
+  "bin": {
+    "rea-ac": "bin/rea-ac.mjs"
+  },
+  "description": "MCP server for game hacking & reverse engineering — 4,200+ skills, 78 agents, 163 subagents, 117 plugins, 150 prompts, full-text grep, offset cross-ref, similarity search, offset export, function finder, native TS binary parsers (PE/ELF/Mach-O/DEX/WASM) and launchable RE/debug MCP integrations for 43 backends (Ghidra, IDA, Binary Ninja, radare2, x64dbg, WinDbg, Cheat Engine, Frida, Hopper, REA, Vibe-RE, JADX, angr, Capstone, PCILeech, Memflow, Scylla, dnSpy, ReClass, Volatility, Wireshark, mitmproxy, Ghidrathon, BinDiff, Diaphora, Qiling, unidbg, Reko, QEMU-trace, LLDB, GDB, Burp, YARA, ClrMD, Dolphin-DME, Cemu-IPC, and more)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "test": "tsc && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run build",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "files": [
+    "dist/",
+    "bin/",
+    "signatures/",
+    "plugins-side/",
+    "examples/",
+    "deploy/",
+    "docs/",
+    "scripts/",
+    "db/skills.db",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "game-hacking",
+    "reverse-engineering",
+    "cheat-development",
+    "anti-cheat",
+    "kernel-driver",
+    "hypervisor",
+    "esp",
+    "aimbot",
+    "injection",
+    "hooking"
+  ],
+  "author": "Nesquickwee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2k-cpu/REA-AC.git"
+  },
+  "homepage": "https://github.com/2k-cpu/REA-AC#readme",
+  "bugs": {
+    "url": "https://github.com/2k-cpu/REA-AC/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "tsx": "^4.19.0",
+    "@types/node": "^26.6.5"
+  }
+}

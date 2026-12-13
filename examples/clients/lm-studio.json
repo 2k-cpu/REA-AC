@@ -1,0 +1,9 @@
+{
+  "name": "REA-AC",
+  "command": "node",
+  "args": ["/path/to/REA-AC/dist/index.js"],
+  "env": {
+    "MCP_TRANSPORT": "stdio",
+    "MCP_FS_ALLOW": "/samples:/reverse"
+  }
+}

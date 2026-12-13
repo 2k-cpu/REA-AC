@@ -1,0 +1,10 @@
+name: REA-AC
+version: 1.0.0
+schema: v1
+mcpServers:
+  - name: REA-AC
+    command: node
+    args:
+      - /path/to/REA-AC/dist/index.js
+    env:
+      MCP_FS_ALLOW: /samples:/reverse-projects
